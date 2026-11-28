@@ -1,12 +1,123 @@
+import java.time.DayOfWeek;
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
+
+import java.util.ArrayList;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
 // The first menu that is shown to the user via the terminal for BoilerClubs
 public class Main {
+    private static final BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+
     public static void main(String[] args) {
-        System.out.println("BoilerClubs");
-        System.out.println("1) List clubs    2) Add Club    3) Quit");
-        //add smth to read input and handle the menu choices
-        
-        //temporary check for CCSV
+        // creates a ClubStorage object which writes and updates to the text file
         ClubStorage storage = new ClubStorage("clubs.csv");
-        System.out.println(storage.load());
+        ArrayList<Club> clubs = storage.load();
+
+        // loop for the user inputs, only ends when 3 is entered
+        while (true) {
+            System.out.println("\nBoilerClubs");
+            System.out.println("1) List clubs    2) Add club    3) Quit");
+            String choice = prompt("-- ");
+
+            // handles the user inputs
+            if (choice.equals("1")) {
+                listClubs(clubs);
+            } else if (choice.equals("2")) {
+                clubs.add(readClub());
+                storage.save(clubs);
+                System.out.println("Club added");
+            } else if (choice.equals("3")) {
+                System.out.println("Bye bye!");
+                break;
+            } else {
+                System.out.println("Please enter 1, 2, or 3.");
+            }
+        }
+    }
+
+    // helper method
+    // prints out whatever is set to the message
+    // also handles errors
+    private static String prompt(String message) {
+        System.out.print(message);
+        try {
+            String line = in.readLine();
+            if (line == null) {
+                System.out.println("\nInput closed. Bye!");
+                System.exit(0);
+            }
+            return line.trim();
+        } catch (IOException e) {
+            System.out.println("Could not read input: " + e.getMessage());
+            System.exit(1);
+            return "";
+        }
+    }
+
+    // option 1
+    private static void listClubs(ArrayList<Club> clubs) {
+        if (clubs.isEmpty()) {
+            System.out.println("No clubs yet.");
+            return;
+        }
+        for (int i = 0; i < clubs.size(); i++) {
+            System.out.println((i + 1) + ". " + clubs.get(i));
+        }
+    }
+
+    // option 2; builds a new club from the users inputted information
+    private static Club readClub() {
+        String name = readText("Name: ");
+        String category = readText("Category: ");
+        DayOfWeek day = readDay();
+        LocalTime start = readTime("Start time (HH:MM, 24-hour): ");
+        LocalTime end = readTime("End time (HH:MM, 24-hour): ");
+
+        while (!end.isAfter(start)) {
+            System.out.println("End time must be after start time.");
+            end = readTime("End time (HH:MM, 24-hour): ");
+        }
+
+        String location = readText("Location: ");
+        
+        return new Club(name, category, day, start, end, location);
+    }
+
+    // reads and checks if user input is valid for words (name, category, location)
+    private static String readText(String message) {
+        while (true) {
+            String text = prompt(message);
+            if (text.isEmpty() || text.contains(",")) {
+                System.out.println("Can't be empty or contain commas.");
+            } else {
+                return text;
+            }
+        }
+    }
+
+    // reads and checks if user input is valid for the day
+    private static DayOfWeek readDay() {
+        while (true) {
+            try {
+                return DayOfWeek.valueOf(prompt("Day (e.g. Monday): ").toUpperCase());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Not a valid day.");
+            }
+        }
+    }
+
+    // reads and checks if user input is valid for the time
+    private static LocalTime readTime(String message) {
+        while (true) {
+            try {
+                return LocalTime.parse(prompt(message));
+            } catch (DateTimeParseException e) {
+                System.out.println("Use HH:MM, like 18:30.");
+            }
+        }
     }
 }
