@@ -40,8 +40,7 @@ public class Main {
     }
 
     // helper method
-    // prints out whatever is set to the message
-    // also handles errors
+    // handles errors in one place and
     private static String prompt(String message) {
         System.out.print(message);
         try {
@@ -83,7 +82,7 @@ public class Main {
         }
 
         String location = readText("Location: ");
-        
+
         return new Club(name, category, day, start, end, location);
     }
 
