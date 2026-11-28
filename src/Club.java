@@ -9,7 +9,6 @@ public class Club {
     private DayOfWeek day;
     private LocalTime start;
     private LocalTime end;
-    private boolean joined;
 
     public Club(String name, String category, DayOfWeek day,
                 LocalTime start, LocalTime end, String location) {
@@ -19,7 +18,6 @@ public class Club {
         this.start = start;
         this.end = end;
         this.location = location;
-        this.joined = false;
     }
 
     public String getName() { return name; }
@@ -28,12 +26,9 @@ public class Club {
     public LocalTime getStart() { return start; }
     public LocalTime getEnd() { return end; }
     public String getLocation() { return location; }
-    public boolean isJoined() { return joined; }
-    public void setJoined(boolean joined) { this.joined = joined; }
 
     @Override
     public String toString() {
-        return name + " (" + category + ") - " + day + " " + start + "-" + end + " @ " + location
-                + (joined ? " [joined]" : "");
+        return name + " (" + category + ") - " + day + " " + start + "-" + end + " @ " + location;
     }
 }

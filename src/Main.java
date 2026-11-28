@@ -20,7 +20,7 @@ public class Main {
         // loop for the user inputs, only ends when 3 is entered
         while (true) {
             System.out.println("\nBoilerClubs");
-            System.out.println("1) List clubs    2) Add club    3) Quit");
+            System.out.println("1) List clubs    2) Add club    3) Search by category    3) Quit");
             String choice = prompt("-- ");
 
             // handles the user inputs
@@ -31,10 +31,12 @@ public class Main {
                 storage.save(clubs);
                 System.out.println("Club added");
             } else if (choice.equals("3")) {
+                searchByCategory(clubs);
+            } else if (choice.equals("4")) {
                 System.out.println("Bye bye!");
                 break;
             } else {
-                System.out.println("Please enter 1, 2, or 3.");
+                System.out.println("Please enter a number (1, 2, 3, or 4)");
             }
         }
     }
@@ -65,6 +67,21 @@ public class Main {
         }
         for (int i = 0; i < clubs.size(); i++) {
             System.out.println((i + 1) + ". " + clubs.get(i));
+        }
+    }
+
+    // option 3
+    private static void searchByCategory(ArrayList<Club> clubs) {
+        String category = prompt("Category: ");
+        boolean found = false;
+        for (Club club : clubs) {
+            if (club.getCategory().equalsIgnoreCase(category)) {
+                System.out.println("- " + club);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No clubs in category: " + category);
         }
     }
 

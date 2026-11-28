@@ -13,7 +13,7 @@ import java.io.PrintWriter;
 
 // reads and writes clubs as club objects in a CSV file
 public class ClubStorage {
-    private static final String HEADER = "name,category,day,start,end,location,joined";
+    private static final String HEADER = "name,category,day,start,end,location";
     private final File file;
 
     public ClubStorage(String filename) {
@@ -39,14 +39,13 @@ public class ClubStorage {
                 lineNumber++;
                 String[] parts = line.split(",");
                 // watches for lines that don't follow the proper format for club information
-                if (parts.length != 7) {
+                if (parts.length != 6) {
                     System.out.println("Skipping bad line " + lineNumber + ": " + line);
                     continue;
                 }
                 // creates new club object and adds to the ArrayList
                 Club club = new Club(parts[0], parts[1], DayOfWeek.valueOf(parts[2]),
                         LocalTime.parse(parts[3]), LocalTime.parse(parts[4]), parts[5]);
-                club.setJoined(Boolean.parseBoolean(parts[6]));
                 clubs.add(club);
             }
         } catch (IOException e) {
@@ -61,8 +60,7 @@ public class ClubStorage {
             pw.println(HEADER);
             for (Club club : clubs) {
                 pw.println(String.join(",", club.getName(), club.getCategory(), club.getDay().toString(),
-                        club.getStart().toString(), club.getEnd().toString(), club.getLocation(),
-                        String.valueOf(club.isJoined())));
+                        club.getStart().toString(), club.getEnd().toString(), club.getLocation()));
             }
         } catch (IOException e) {
             System.out.println("Could not save " + file + ": " + e.getMessage());
