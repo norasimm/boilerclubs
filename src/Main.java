@@ -48,12 +48,12 @@ public class Main {
         try {
             String line = in.readLine();
             if (line == null) {
-                System.out.println("\nInput closed. Bye!");
+                System.out.println("\nInput closed. Bye bye!");
                 System.exit(0);
             }
             return line.trim();
         } catch (IOException e) {
-            System.out.println("Could not read input: " + e.getMessage());
+            System.out.println("Could not read the input: " + e.getMessage());
             System.exit(1);
             return "";
         }
@@ -62,7 +62,7 @@ public class Main {
     // option 1
     private static void listClubs(ArrayList<Club> clubs) {
         if (clubs.isEmpty()) {
-            System.out.println("No clubs yet.");
+            System.out.println("Empty.");
             return;
         }
         for (int i = 0; i < clubs.size(); i++) {
@@ -81,7 +81,7 @@ public class Main {
             }
         }
         if (!found) {
-            System.out.println("No clubs in category: " + category);
+            System.out.println("No club found in " + category);
         }
     }
 
@@ -119,7 +119,7 @@ public class Main {
     private static DayOfWeek readDay() {
         while (true) {
             try {
-                return DayOfWeek.valueOf(prompt("Day (e.g. Monday): ").toUpperCase());
+                return DayOfWeek.valueOf(prompt("Day (ex. Monday): ").toUpperCase());
             } catch (IllegalArgumentException e) {
                 System.out.println("Not a valid day.");
             }
@@ -132,7 +132,7 @@ public class Main {
             try {
                 return LocalTime.parse(prompt(message));
             } catch (DateTimeParseException e) {
-                System.out.println("Use HH:MM, like 18:30.");
+                System.out.println("Please use HH:MM, like 18:30.");
             }
         }
     }
