@@ -1,27 +1,71 @@
-# boilerclubs
-## Problem
+# BoilerClubs
+For Purdue students to keep track of their clubs and their meeting times.
+
+## The Problem
 It can be difficult to handle the workload/organization of events when you’re in multiple clubs at once. Club meetings can be posted across all sorts of different platforms such as Discord, GroupMe, Slack, etc. 
 
-## Plan
-I'm going to build a Java terminal app for Purdue students that are in multiple clubs or choosing between clubs to join. You can search for clubs, sort by category, mark clubs that you’re active in, and print a weekly schedule. It also alerts you when club meetings overlap.
+## How It Works (need system dieagram)
+The program uses data from a text file: clubs.csv. Through the command line, the user enters numbers into the program to conduct different actions such as listing, adding, searching, deleting, or viewing the schedule. The file updates with changes made by the user.
 
-I'm going to use Java with no external libraries and store information and data in a CSV file. Java with no external libraries allows it to run anywhere with a JDK. CSV files are used so that they remain easy to read and edit by hand.
+![System diagram](diagram.png)
 
-## How It Works / The Logic
-File for the data: clubs.csv
-- One club per line following this format: name,category,day,start,end,location
-File for club objects: club.java
-- Holds information about each individual club
-  - Name, category, location, meeting times
-- toString, overlaps,
-Writing and reading the data file (club.csv): ClubStorage.java
-- load() method: reads the file text and stores the information inside the program in Java
-  - Turns each line into a club object and returns it all in an ArrayList
-- save() method: takes the program’s Java info and puts it into readable text in the csv
-  - Overwrites the entire file
-Actual program/menu: main.java
-- Uses clubstorage.java to create and print club objects
-- List clubs, add club, search by category, delete a club, weekly schedule, quit
+- Main.java: This provides the menu for the user and handles the user's interactions. It also checks for invalid input.
+- Club.java: Holds the information for one club. Also has a method to check for time conflicts
+- ClubStorage.java: Handles the reading and writing to the clubs.csv file
+- clubs.csv: The file to hold the data. It holds one club per line following the format: name,category,day,start,end,location
+
+## Tech Stack
+- **Language:** Java (JDK 17 or newer)
+- **Libraries:** Java standard library
+- **Data storage:** a CSV file (clubs.csv)
+- **Tools:** Git/GitHub, Visual Studio Code, Ubuntu 
+
+## How to Use
+1. Install Java 
+2. Clone the repo:
+    - git clone https://github.com/norasimm/boilerclubs.git
+    - cd boilerclubs
+3. Compile and run:
+    - javac src/*.java
+    - java -cp src Main
+Be sure to run from the boilerclubs folder, which holds clubs.csv
+
+### Example
+```
+BoilerClubs
+1) List clubs    2) Add club    3) Search by category    4) Delete a club    5) Weekly schedule    6) Quit
+-- 1
+1. Purdue Hackers (Tech) - WEDNESDAY 19:00-21:00 @ WALC 1018
+2. Purdue Outing Club (Outdoors) - TUESDAY 20:00-21:00 @ LWSN B151
+3. Boiler Gold Rush Mentors (Service) - MONDAY 18:00-19:00 @ PMU East
+4. Purdue Climbing Club (Sports) - THURSDAY 19:00-21:00 @ CoRec
+5. Data Mine Club (Tech) - WEDNESDAY 20:00-21:00 @ Hillenbrand
+
+BoilerClubs
+1) List clubs    2) Add club    3) Search by category    4) Delete a club    5) Weekly schedule    6) Quit
+-- 2
+Name: CS193
+Category: Tech
+Day (ex. Monday): Tuesday
+Start time (HH:MM, 24-hour): 17:00
+End time (HH:MM, 24-hour): 17:50
+Location: PHYS 112
+Club added
+
+BoilerClubs
+1) List clubs    2) Add club    3) Search by category    4) Delete a club    5) Weekly schedule    6) Quit
+-- 5
+MONDAY:
+  18:00-19:00  Boiler Gold Rush Mentors @ PMU East
+TUESDAY:
+  17:00-17:50  CS193 @ PHYS 112
+  20:00-21:00  Purdue Outing Club @ LWSN B151
+WEDNESDAY:
+  19:00-21:00  Purdue Hackers @ WALC 1018
+  20:00-21:00  Data Mine Club @ Hillenbrand
+THURSDAY:
+  19:00-21:00  Purdue Climbing Club @ CoRec
+```
 
 ## Milestones
 - [x] 1. GitHub and README
@@ -32,5 +76,7 @@ Actual program/menu: main.java
 - [x] 6. Removing clubs
 - [x] 7. Print a schedule function
 - [x] 8. Schedule conflict function
-- [ ] 9. Tests
+- [x] 9. Tests
 - [ ] 10. Final README and video
+
+## Demo
