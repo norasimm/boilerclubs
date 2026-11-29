@@ -30,7 +30,7 @@ Actual program/menu: main.java
 - [x] 4. Add and list clubs from menu
 - [x] 5. Club search function
 - [x] 6. Removing clubs
-- [ ] 7. Print a schedule function
-- [ ] 8. Schedule conflict function
+- [x] 7. Print a schedule function
+- [x] 8. Schedule conflict function
 - [ ] 9. Tests
 - [ ] 10. Final README and video

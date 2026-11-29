@@ -1,7 +1,7 @@
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 
-// Club object. Each new club saved/created by the user creates a new Club object
+// Using LocalTime to check for chronology and time conflicts
 public class Club {
     private String name;
     private String category;
@@ -27,11 +27,15 @@ public class Club {
     public LocalTime getEnd() { return end; }
     public String getLocation() { return location; }
 
-    // Time conflict check
+    // Two clubs count as overlapping when they are on the same day and one meet begins
+    // before the other has ended.
+    // Checks against another club, this gets looped over in main with warnConflicts for every club
+    // so that most of the work remains inside main
     public boolean overlaps(Club other) {
         return day == other.getDay() && start.isBefore(other.getEnd()) && other.getStart().isBefore(end);
     }
 
+    // toString() method to control how each club object is printed. Makes it readable
     @Override
     public String toString() {
         return name + " (" + category + ") - " + day + " " + start + "-" + end + " @ " + location;

@@ -11,42 +11,44 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.PrintWriter;
 
-// Reads and writes clubs as club objects in a CSV file
+// Translates the text file into club objects using BufferedReader and PrintWriter as was taught in CS180
 public class ClubStorage {
     private static final String HEADER = "name,category,day,start,end,location";
     private final File file;
 
-    // Main.java creates this as the first thing it does
     public ClubStorage(String filename) {
+        // Saving the file's address so that other methods can access the same file
+        // Using the Java File API here so that we can later check if the file exists with file.exists()
         this.file = new File(filename);
     }
 
-    // Reads the clubs csv text file and turns each line into a club object, adding it to the ArrayList
     public ArrayList<Club> load() {
+        // Using an ArrayList so that the length can be adjusted depending on the user
         ArrayList<Club> clubs = new ArrayList<>();
 
-        // Empty
+        // Start with an empty list
         boolean fileFound = file.exists();
         if (!fileFound) {
             return clubs; 
         }
 
         try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-            // Reads the header line
+            // Need to skip the header line
             br.readLine();
 
-            // Goes through each line of clubs.csv
             String line;
             int lineNumber = 1;
             while ((line = br.readLine()) != null) {
                 lineNumber++;
                 String[] parts = line.split(",");
-                // Watches for lines that don't follow the proper format for club information
+                // Skipping lines of the improper format so that the program doesn't crash and 
+                // the user can continue using the program
                 if (parts.length != 6) {
                     System.out.println("Skipping bad line " + lineNumber + ": " + line);
                     continue;
                 }
-                // Creates new club object and adds to the ArrayList
+                // Using LocalTime so that the program can later sort chronologically and check
+                // for overlapping time conflicts
                 Club club = new Club(parts[0], parts[1], DayOfWeek.valueOf(parts[2]),
                         LocalTime.parse(parts[3]), LocalTime.parse(parts[4]), parts[5]);
                 clubs.add(club);
@@ -57,7 +59,8 @@ public class ClubStorage {
         return clubs;
     }
 
-    // Takes the ArrayList and updates the clubs.csv file
+    // Rewrites the entire file so that the file will always match the list
+    // Is simpler and quicker as user will not likely have more than a handful of clubs in the file
     public void save(ArrayList<Club> clubs) {
         try (PrintWriter pw = new PrintWriter(new FileWriter(file))) {
             pw.println(HEADER);
