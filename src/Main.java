@@ -20,7 +20,7 @@ public class Main {
         // loop for the user inputs, only ends when 3 is entered
         while (true) {
             System.out.println("\nBoilerClubs");
-            System.out.println("1) List clubs    2) Add club    3) Search by category    3) Quit");
+            System.out.println("1) List clubs    2) Add club    3) Search by category    4) Delete a club    5) Weekly schedule    6) Quit");
             String choice = prompt("-- ");
 
             // handles the user inputs
@@ -33,10 +33,13 @@ public class Main {
             } else if (choice.equals("3")) {
                 searchByCategory(clubs);
             } else if (choice.equals("4")) {
+                deleteClub(clubs);
+                storage.save(clubs);
+            } else if (choice.equals("6")) {
                 System.out.println("Bye bye!");
                 break;
             } else {
-                System.out.println("Please enter a number (1, 2, 3, or 4)");
+                System.out.println("Please enter a number (1 - 6)");
             }
         }
     }
@@ -82,6 +85,27 @@ public class Main {
         }
         if (!found) {
             System.out.println("No club found in " + category);
+        }
+    }
+
+    //option 4
+    private static void deleteClub(ArrayList<Club> clubs) {
+        if (clubs.isEmpty()) {
+            System.out.println("No clubs deleted.");
+            return;
+        }
+        listClubs(clubs);
+        String input = prompt("Enter a number to remove: ");
+        try {
+            int number = Integer.parseInt(input);
+            if (number < 1 || number > clubs.size()) {
+                System.out.println("Invalid number.");
+                return;
+            }
+            Club removed = clubs.remove(number - 1);
+            System.out.println("Deleted " + removed.getName());
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a number.");
         }
     }
 
