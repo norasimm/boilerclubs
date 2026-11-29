@@ -11,39 +11,42 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.PrintWriter;
 
-// reads and writes clubs as club objects in a CSV file
+// Reads and writes clubs as club objects in a CSV file
 public class ClubStorage {
     private static final String HEADER = "name,category,day,start,end,location";
     private final File file;
 
+    // Main.java creates this as the first thing it does
     public ClubStorage(String filename) {
-        //turn the text file clubs.csv into a file
         this.file = new File(filename);
     }
 
-    //reads the clubs csv text file and turns it into a club object, adding it to the ArrayList
+    // Reads the clubs csv text file and turns each line into a club object, adding it to the ArrayList
     public ArrayList<Club> load() {
         ArrayList<Club> clubs = new ArrayList<>();
+
+        // Empty
         boolean fileFound = file.exists();
         if (!fileFound) {
             return clubs; 
         }
 
         try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-            // reads the header line
+            // Reads the header line
             br.readLine();
 
+            // Goes through each line of clubs.csv
             String line;
             int lineNumber = 1;
             while ((line = br.readLine()) != null) {
                 lineNumber++;
                 String[] parts = line.split(",");
-                // watches for lines that don't follow the proper format for club information
+                // Watches for lines that don't follow the proper format for club information
                 if (parts.length != 6) {
                     System.out.println("Skipping bad line " + lineNumber + ": " + line);
                     continue;
                 }
-                // creates new club object and adds to the ArrayList
+                // Creates new club object and adds to the ArrayList
                 Club club = new Club(parts[0], parts[1], DayOfWeek.valueOf(parts[2]),
                         LocalTime.parse(parts[3]), LocalTime.parse(parts[4]), parts[5]);
                 clubs.add(club);
@@ -54,7 +57,7 @@ public class ClubStorage {
         return clubs;
     }
 
-    //takes the ArrayList and updates the clubs.csv file
+    // Takes the ArrayList and updates the clubs.csv file
     public void save(ArrayList<Club> clubs) {
         try (PrintWriter pw = new PrintWriter(new FileWriter(file))) {
             pw.println(HEADER);

@@ -13,7 +13,7 @@ public class Main {
     private static final BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
 
     public static void main(String[] args) {
-        // creates a ClubStorage object which writes and updates to the text file
+        // Rreates a ClubStorage object which writes and updates to the text file
         ClubStorage storage = new ClubStorage("clubs.csv");
         ArrayList<Club> clubs = storage.load();
 
@@ -23,11 +23,13 @@ public class Main {
             System.out.println("1) List clubs    2) Add club    3) Search by category    4) Delete a club    5) Weekly schedule    6) Quit");
             String choice = prompt("-- ");
 
-            // handles the user inputs
+            // Handles the user inputs
             if (choice.equals("1")) {
                 listClubs(clubs);
             } else if (choice.equals("2")) {
-                clubs.add(readClub());
+                Club newClub = readClub();
+                warnConflicts(newClub, clubs);
+                clubs.add(newClub);
                 storage.save(clubs);
                 System.out.println("Club added");
             } else if (choice.equals("3")) {
@@ -35,6 +37,8 @@ public class Main {
             } else if (choice.equals("4")) {
                 deleteClub(clubs);
                 storage.save(clubs);
+            } else if (choice.equals("5")) {
+                printSchedule(clubs);
             } else if (choice.equals("6")) {
                 System.out.println("Bye bye!");
                 break;
@@ -44,8 +48,7 @@ public class Main {
         }
     }
 
-    // helper method
-    // handles errors in one place and
+    // Helper method. Handles errors in one place
     private static String prompt(String message) {
         System.out.print(message);
         try {
@@ -62,7 +65,7 @@ public class Main {
         }
     }
 
-    // option 1
+    // Option 1
     private static void listClubs(ArrayList<Club> clubs) {
         if (clubs.isEmpty()) {
             System.out.println("Empty.");
@@ -73,7 +76,25 @@ public class Main {
         }
     }
 
-    // option 3
+    // Option 2. builds a new club from the users inputted information
+    private static Club readClub() {
+        String name = readText("Name: ");
+        String category = readText("Category: ");
+        DayOfWeek day = readDay();
+        LocalTime start = readTime("Start time (HH:MM, 24-hour): ");
+        LocalTime end = readTime("End time (HH:MM, 24-hour): ");
+
+        while (!end.isAfter(start)) {
+            System.out.println("End time must be after start time.");
+            end = readTime("End time (HH:MM, 24-hour): ");
+        }
+
+        String location = readText("Location: ");
+
+        return new Club(name, category, day, start, end, location);
+    }
+
+    // Option 3
     private static void searchByCategory(ArrayList<Club> clubs) {
         String category = prompt("Category: ");
         boolean found = false;
@@ -89,7 +110,7 @@ public class Main {
         }
     }
 
-    //option 4
+    // Option 4
     private static void deleteClub(ArrayList<Club> clubs) {
         if (clubs.isEmpty()) {
             System.out.println("No clubs deleted.");
@@ -111,25 +132,50 @@ public class Main {
         }
     }
 
-    // option 2; builds a new club from the users inputted information
-    private static Club readClub() {
-        String name = readText("Name: ");
-        String category = readText("Category: ");
-        DayOfWeek day = readDay();
-        LocalTime start = readTime("Start time (HH:MM, 24-hour): ");
-        LocalTime end = readTime("End time (HH:MM, 24-hour): ");
-
-        while (!end.isAfter(start)) {
-            System.out.println("End time must be after start time.");
-            end = readTime("End time (HH:MM, 24-hour): ");
+    // Option 5
+    private static void printSchedule(ArrayList<Club> clubs) {
+        if (clubs.isEmpty()) {
+            System.out.println("No clubs to print.");
+            return;
         }
+        for (DayOfWeek day : DayOfWeek.values()) {
+            ArrayList<Club> today = new ArrayList<>();
 
-        String location = readText("Location: ");
-
-        return new Club(name, category, day, start, end, location);
+            for (Club club : clubs) {
+                if (club.getDay() == day) {
+                    // Makes list sorted in chronological order
+                    int position = 0;
+                    while (position < today.size()
+                            && today.get(position).getStart().isBefore(club.getStart())) {
+                        position++;
+                    }
+                    today.add(position, club);
+                }
+            }
+            // Skip clubs that don't have meetings
+            if (today.isEmpty()) {
+                continue;
+            }
+            System.out.println(day + ":");
+            for (Club club : today) {
+                System.out.println("  " + club.getStart() + "-" + club.getEnd() + "  "
+                        + club.getName() + " @ " + club.getLocation());
+            }
+        }
     }
 
-    // reads and checks if user input is valid for words (name, category, location)
+    // Checks for time conflicts
+    private static void warnConflicts(Club newClub, ArrayList<Club> clubs) {
+        for (Club existing : clubs) {
+            if (newClub.overlaps(existing)) {
+                System.out.println("Warning: conflicts with " + existing.getName()
+                        + " (" + existing.getDay() + " " + existing.getStart()
+                        + "-" + existing.getEnd() + ")");
+            }
+        }
+    }
+
+    // Reads and checks if user input is valid for words (name, category, location)
     private static String readText(String message) {
         while (true) {
             String text = prompt(message);
@@ -141,7 +187,7 @@ public class Main {
         }
     }
 
-    // reads and checks if user input is valid for the day
+    // Reads and checks if user input is valid for the day
     private static DayOfWeek readDay() {
         while (true) {
             try {
@@ -152,7 +198,7 @@ public class Main {
         }
     }
 
-    // reads and checks if user input is valid for the time
+    // Reads and checks if user input is valid for the time
     private static LocalTime readTime(String message) {
         while (true) {
             try {
