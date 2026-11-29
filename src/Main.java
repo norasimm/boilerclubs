@@ -77,6 +77,7 @@ public class Main {
     private static void searchByCategory(ArrayList<Club> clubs) {
         String category = prompt("Category: ");
         boolean found = false;
+
         for (Club club : clubs) {
             if (club.getCategory().equalsIgnoreCase(category)) {
                 System.out.println("- " + club);
@@ -96,6 +97,7 @@ public class Main {
         }
         listClubs(clubs);
         String input = prompt("Enter a number to remove: ");
+
         try {
             int number = Integer.parseInt(input);
             if (number < 1 || number > clubs.size()) {
