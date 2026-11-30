@@ -28,6 +28,7 @@ The program uses data from a text file: clubs.csv. Through the command line, the
 3. Compile and run:
     - javac src/*.java
     - java -cp src Main
+
 Be sure to run from the boilerclubs folder, which holds clubs.csv
 
 ### Example
@@ -77,6 +78,7 @@ THURSDAY:
 - [x] 7. Print a schedule function
 - [x] 8. Schedule conflict function
 - [x] 9. Tests
-- [ ] 10. Final README and video
+- [x] 10. Final README and video
 
 ## Demo
+https://youtu.be/hwBRZUVFdcs

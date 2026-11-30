@@ -149,6 +149,7 @@ public class Main {
             System.out.println("No clubs to print.");
             return;
         }
+
         for (DayOfWeek day : DayOfWeek.values()) {
             ArrayList<Club> today = new ArrayList<>();
 
@@ -163,11 +164,12 @@ public class Main {
                     today.add(position, club);
                 }
             }
-            // Skip clubs that don't have meetings so it only prints like a to-do list rather
+            // Skip days that don't have meetings so it only prints like a to-do list rather
             // than contain redundant information
             if (today.isEmpty()) {
                 continue;
             }
+
             System.out.println(day + ":");
             for (Club club : today) {
                 System.out.println("  " + club.getStart() + "-" + club.getEnd() + "  "
